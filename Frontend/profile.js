@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://quiz2-3-ylg6.onrender.com/api';
 const TOKEN_KEY = 'quiz_auth_token';
 const QUIZ_ANALYTICS_KEY = 'quiz_user_analytics_v1';
 
