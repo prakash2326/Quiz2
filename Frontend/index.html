@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        :root {
+            --brand-1: #0b3d91;
+            --brand-2: #1565c0;
+            --ink: #172033;
+            --muted: #5f6b85;
+            --surface: #ffffff;
+            --surface-soft: #f4f7fd;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 10% 20%, rgba(21, 101, 192, 0.1), transparent 35%),
+                radial-gradient(circle at 90% 10%, rgba(11, 61, 145, 0.12), transparent 40%),
+                #eef3fb;
+        }
+
+        .navbar {
+            background: linear-gradient(120deg, var(--brand-1), var(--brand-2)) !important;
+            box-shadow: 0 10px 24px rgba(11, 61, 145, 0.22);
+        }
+
+        .navbar-brand {
+            letter-spacing: 0.3px;
+        }
+
+        .hero-section {
+            min-height: calc(100vh - 76px);
+            display: flex;
+            align-items: stretch;
+            background: linear-gradient(135deg, #f5f9ff, #ffffff);
+            border: 1px solid rgba(11, 61, 145, 0.1);
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            box-shadow: 0 18px 35px rgba(15, 32, 75, 0.1);
+        }
+
+        .hero-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.25rem;
+        }
+
+        .hero-description {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeSlideUp 0.9s ease-out both;
+        }
+
+        .hero-description .lead {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .category-floating-panel {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(21, 101, 192, 0.18);
+            border-radius: 1rem;
+            padding: 1rem;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 16px 30px rgba(15, 32, 75, 0.12);
+        }
+
+        .lead {
+            color: var(--muted);
+            max-width: 880px;
+        }
+
+        .card {
+            border: 1px solid rgba(23, 32, 51, 0.08);
+            border-radius: 1rem;
+            box-shadow: 0 14px 28px rgba(18, 31, 58, 0.08) !important;
+        }
+
+        .option {
+            padding: 0.85rem 1rem;
+            margin: 0.55rem 0;
+            background: var(--surface);
+            border: 1px solid #dbe3f2;
+            border-radius: 0.7rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #f6f9ff;
+            border-color: #b9c9ec;
+            transform: translateY(-1px);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 0.9rem;
+        }
+
+        .category-btn {
+            border: 1px solid #dbe3f2;
+            border-radius: 0.9rem;
+            background: var(--surface);
+            padding: 0.75rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            text-align: center;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(15, 32, 75, 0.12);
+        }
+
+        .category-btn.active {
+            border-color: var(--brand-2);
+            box-shadow: 0 0 0 0.25rem rgba(21, 101, 192, 0.2);
+            background: var(--surface-soft);
+        }
+
+        .category-btn img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .category-name {
+            font-weight: 700;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Quiz Platform</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <div class="ms-auto d-flex align-items-center gap-2 flex-wrap py-2 py-lg-0">
+                    <a class="btn btn-light btn-sm fw-semibold" href="admin.html">Admin</a>
+
+                    <div id="nav-guest-actions" class="d-flex gap-2">
+                        <a id="navbar-login-btn" class="btn btn-outline-light btn-sm" href="auth.html?mode=login&returnTo=index.html">Login</a>
+                        <a id="navbar-register-btn" class="btn btn-warning btn-sm fw-semibold" href="auth.html?mode=register&returnTo=index.html">Register</a>
+                    </div>
+
+                    <div id="nav-user-actions" class="d-none d-flex align-items-center gap-2">
+                        <a id="profile-link" href="profile.html" class="text-decoration-none" title="View Profile Analytics">
+                            <span id="user-badge" class="badge text-bg-light text-dark"></span>
+                        </a>
+                        <button id="logout-btn" class="btn btn-outline-light btn-sm" type="button">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="hero-section mb-4">
+            <div class="hero-content">
+                <div class="hero-description">
+                    <p class="text-uppercase text-primary fw-bold mb-2">The All-Rounder (Professional & Versatile)</p>
+                    <h1 class="display-6 fw-bold mb-3">Empower Your Learning Through Interactive Assessment.</h1>
+                    <p class="lead mb-0">Welcome to a premier destination for knowledge seekers and competitive minds. Our platform offers meticulously crafted quizzes across diverse domains-from Data Structures and Algorithms to Full-Stack Development. Whether you are preparing for technical interviews or sharpening your core programming skills, our interactive assessments provide real-time feedback to help you master every concept.</p>
+                </div>
+
+                <div class="category-floating-panel" id="category-card">
+                    <h2 class="h5 fw-bold">Choose Subject Category</h2>
+                    <p class="text-secondary mb-3">Select a category to start.</p>
+
+                    <div class="category-grid" id="category-list">
+                        <div class="category-btn" data-category="AI" role="button" tabindex="0" aria-label="AI category">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=60" alt="AI">
+                            <p class="category-name">AI</p>
+                        </div>
+                        <div class="category-btn" data-category="Data Structure" role="button" tabindex="0" aria-label="Data Structure category">
+                            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=60" alt="Data Structure">
+                            <p class="category-name">Data Structure</p>
+                        </div>
+                        <div class="category-btn" data-category="OOPM" role="button" tabindex="0" aria-label="OOPM category">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=60" alt="OOPM">
+                            <p class="category-name">OOPM</p>
+                        </div>
+                        <div class="category-btn" data-category="English" role="button" tabindex="0" aria-label="English category">
+                            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=60" alt="English">
+                            <p class="category-name">English</p>
+                        </div>
+                        <div class="category-btn" data-category="Maths" role="button" tabindex="0" aria-label="Maths category">
+                            <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=60" alt="Maths">
+                            <p class="category-name">Maths</p>
+                        </div>
+                    </div>
+
+                    <div id="category-message" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>

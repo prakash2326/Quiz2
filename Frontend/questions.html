@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Questions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        :root {
+            --brand-1: #0b3d91;
+            --brand-2: #1565c0;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(21, 101, 192, 0.1), transparent 40%),
+                #eef3fb;
+        }
+
+        .navbar {
+            background: linear-gradient(120deg, var(--brand-1), var(--brand-2)) !important;
+            box-shadow: 0 10px 24px rgba(11, 61, 145, 0.22);
+        }
+
+        .page-card {
+            border: 1px solid rgba(23, 32, 51, 0.08);
+            border-radius: 1rem;
+            box-shadow: 0 18px 35px rgba(18, 31, 58, 0.12);
+        }
+
+        .option {
+            padding: 0.85rem 1rem;
+            margin: 0.55rem 0;
+            background: #fff;
+            border: 1px solid #dbe3f2;
+            border-radius: 0.7rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #f6f9ff;
+            border-color: #b9c9ec;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Quiz Platform</a>
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <a id="profile-link" href="profile.html" class="text-decoration-none" title="View Profile Analytics">
+                    <span id="user-badge" class="badge text-bg-light text-dark"></span>
+                </a>
+                <button id="logout-btn" class="btn btn-outline-light btn-sm" type="button">Logout</button>
+                <a class="btn btn-light btn-sm" href="index.html">Back to Subjects</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="card page-card">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h1 class="h4 fw-bold m-0" id="quiz-title">Quiz</h1>
+                    <span class="badge text-bg-primary" id="category-badge"></span>
+                </div>
+                <div id="quiz-container">
+                    <p class="text-muted mb-0">Loading questions...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+</body>
+</html>
